@@ -1,43 +1,45 @@
-# Experiment 2: Exploratory Data Analysis (EDA) on Netflix Titles Dataset
+# Netflix Catalogue Analysis — Exploratory Data Analysis
 
-## Aim
+> A practical Pandas and NumPy study of the titles listed in a Netflix catalogue snapshot.
 
-To perform Exploratory Data Analysis (EDA) on the Netflix titles dataset using Pandas and NumPy. The experiment explores dataset information, handles missing values, performs data selection and filtering, applies string operations, analyzes content categories, creates pivot tables, performs hierarchical indexing, combines DataFrames, and analyzes Netflix content additions over time.
+## Project brief
 
-## Dataset
+This notebook-style experiment examines a Netflix titles CSV to understand how its catalogue is represented and how it varies by content type, country, release year, rating, and genre. The work uses **Pandas** for tabular operations and **NumPy** for numerical support.
 
-The Netflix titles dataset is loaded directly from the following GitHub repository using Pandas.
+The emphasis is on applying core data-analysis techniques to one real-world dataset: inspecting its structure, assessing incomplete records, selecting and transforming columns, summarising categories, reshaping tables, joining data, and studying the dates on which titles were added. The results describe this particular dataset snapshot; they should not be interpreted as live Netflix catalogue statistics.
 
-**Dataset:** `netflix_titles.csv`
+## Data source and loading
 
-**Dataset URL:**  
-https://raw.githubusercontent.com/allenkong221/netflix-titles-dataset/main/netflix_titles.csv
+The analysis uses `netflix_titles.csv`, a public CSV hosted on GitHub. The file is read from its raw URL, so the notebook does not depend on a local upload.
 
-No manual file upload is required. An active internet connection is needed to load the dataset.
+- **File:** `netflix_titles.csv`
+- **Source:** [Netflix titles dataset on GitHub](https://github.com/allenkong221/netflix-titles-dataset)
+- **Raw CSV:** [Open dataset](https://raw.githubusercontent.com/allenkong221/netflix-titles-dataset/main/netflix_titles.csv)
 
-## Algorithm / Procedure
+Run the loading cell in an environment with internet access. The CSV is an external dataset; this repository documents the analysis rather than claiming ownership of the source data.
 
-1. Start the program.
-2. Import the Pandas and NumPy libraries.
-3. Load the Netflix titles dataset into a DataFrame using its URL.
-4. Display the first and last five records, dataset shape, column names, data types, and statistical summary.
-5. Identify missing values and calculate their percentages.
-6. Handle missing values by replacing selected missing entries with "Unknown" and create a separate DataFrame by dropping rows with missing director or country values.
-7. Perform data indexing and selection using `loc[]`, `iloc[]`, and conditional filtering.
-8. Create new columns to analyze title length, content age, recent content, and primary genre.
-9. Perform vectorized string operations such as uppercase, lowercase, and title searching.
-10. Perform aggregation and grouping to analyze content types, release years, and ratings.
-11. Analyze the frequency of countries, directors, and genres.
-12. Create pivot tables to compare content types across countries and release years.
-13. Perform hierarchical indexing using a MultiIndex based on country and content type.
-14. Combine DataFrames using concatenation and merging.
-15. Convert the date-added column into datetime format and analyze monthly and yearly Netflix additions.
-16. Generate a summary report and display meaningful observations.
-17. Display the results and stop the program.
+## Analysis workflow
+
+The exercises are arranged as a sequence, moving from basic inspection to multi-dimensional summaries:
+
+1. Load the CSV and inspect its dimensions, fields, types, and descriptive statistics.
+2. Measure missing data, then compare a filled copy with a subset that excludes incomplete director/country records.
+3. Practise label-based selection, position-based selection, and Boolean filters.
+4. Derive title-length and release-age fields for additional comparisons.
+5. Apply vectorised text operations to titles and genre labels.
+6. Aggregate records by content type and rating.
+7. Expand comma-separated country, director, and genre fields before counting their values.
+8. Reshape counts with pivot tables.
+9. Build a Country–Type MultiIndex and retrieve selected groups.
+10. Reassemble split datasets with concatenation and combine related columns with a merge.
+11. Parse `date_added` and group additions by month and year.
+12. Bring the findings together in a compact summary.
 
 ---
 
-## Q1. Dataset Understanding
+## Part 1 — Inspecting and preparing the data
+
+### 1. Initial inspection
 
 **Load the Netflix dataset and display its first five records, last five records, shape, column names, data types, dataset information, and statistical summary.**
 
@@ -80,19 +82,15 @@ df.info()
 display(df.describe(include="all").T)
 ```
 
-**Observed Output:** 
+**Output captured during the reference run:** 
 
-<img width="1631" height="517" alt="image" src="https://github.com/user-attachments/assets/ff72db78-ce2b-44b8-8e50-f9a2353f8a66" />
-<img width="1647" height="487" alt="image" src="https://github.com/user-attachments/assets/8b52565e-2247-4168-9a27-5f823fcdb9e7" />
-<img width="1658" height="567" alt="image" src="https://github.com/user-attachments/assets/bfd3b462-3dbc-4692-a49c-b08dba685aa5" />
-<img width="186" height="510" alt="image" src="https://github.com/user-attachments/assets/0c0fd169-6ae0-40dd-b3a7-9abf4cec4f3f" />
-<img width="430" height="462" alt="image" src="https://github.com/user-attachments/assets/b2d7feab-b3e3-4001-ae65-49f3204632fb" />
-<img width="1613" height="545" alt="image" src="https://github.com/user-attachments/assets/b4e4a360-7b3a-421c-a149-9792b4aabdf4" />
+
+
 
 
 ---
 
-## Q2. Data Cleaning – Missing Values Analysis
+### 2. Missing-data profile and treatment
 
 **Identify missing values in each column, calculate their percentages, replace missing values in selected columns with "Unknown", and remove rows with missing director or country values.**
 
@@ -152,12 +150,9 @@ display(df_drop_director_country.head())
 - Missing values in `rating`: 10 (0.16%).
 - Shape after dropping rows with missing director or country: **(4094, 12)**.
 
-<img width="487" height="533" alt="image" src="https://github.com/user-attachments/assets/cf708c94-4707-40ff-b8f3-bf2f23380a86" />
-<img width="1641" height="668" alt="image" src="https://github.com/user-attachments/assets/89c0bd68-b70a-4f90-937f-7a20602e30ca" />
-
 ---
 
-## Q3. Data Indexing and Selection
+### 3. Selecting records and columns
 
 **Perform indexing and filtering operations to select Movies, TV Shows, specific columns, rows, and titles based on different conditions.**
 
@@ -242,14 +237,10 @@ display(
 
 **Observed Output:**
 
-<img width="1617" height="478" alt="image" src="https://github.com/user-attachments/assets/1e87a95c-3116-4c17-a6e9-5f2e09f6b94f" />
-<img width="1648" height="460" alt="image" src="https://github.com/user-attachments/assets/6430d38f-732f-4dd2-bffd-8dca356788cd" />
-<img width="852" height="245" alt="image" src="https://github.com/user-attachments/assets/646d47b2-ceb4-4d47-a15d-196eb8129e35" />
-
 
 ---
 
-## Q4. Data Transformation – New Columns and Release-Year Analysis
+### 4. Derived fields and release-year comparisons
 
 **Create new columns to calculate title length, content age, and whether the content is recent. Identify the longest and shortest titles, average movie age, and oldest and newest content.**
 
@@ -357,7 +348,7 @@ display(
 
 ---
 
-## Q5. Vectorized String Operations
+### 5. Text processing with vectorised string methods
 
 **Perform string operations on titles, search for specific words, identify titles based on their starting and ending characters, and extract the primary genre.**
 
@@ -427,7 +418,9 @@ display(
 
 ---
 
-## Q6. Aggregation and Grouping
+## Part 2 — Summarising catalogue characteristics
+
+### 6. Grouped counts and averages
 
 **Calculate the number of Movies and TV Shows, average release year by content type, and the number of titles in each rating category.**
 
@@ -471,7 +464,7 @@ display(rating_category_counts)
 
 ---
 
-## Q7. Frequency Analysis
+### 7. Frequency counts for multi-value fields
 
 **Identify the most common countries, directors, and genres by splitting comma-separated values and calculating their frequencies.**
 
@@ -541,7 +534,7 @@ display(genre_counts.head(10))
 
 ---
 
-## Q8. Pivot Table Analysis
+### 8. Cross-tabulation with pivot tables
 
 **Create pivot tables to analyze the distribution of Movies and TV Shows across countries and release years.**
 
@@ -598,7 +591,9 @@ display(release_year_type_pivot.tail(20))
 
 ---
 
-## Q9. Hierarchical Indexing – MultiIndex
+## Part 3 — Reshaping and combining data
+
+### 9. Country and content-type MultiIndex
 
 **Create a hierarchical index using Country and Type. Retrieve Movies from India and TV Shows from the United States using the MultiIndex.**
 
@@ -648,7 +643,7 @@ else:
 
 ---
 
-## Q10. Combining DataFrames – Concatenation and Merging
+### 10. Concatenation and relational merging
 
 **Split the dataset into Movies and TV Shows, combine them using concatenation, and merge separate DataFrames containing title, director, and country information.**
 
@@ -705,7 +700,9 @@ print("Merged DataFrame shape:", merged_title_info.shape)
 
 ---
 
-## Q11. Date and Time Analysis – Netflix Additions Over Time
+## Part 4 — Analysing catalogue arrival dates
+
+### 11. Date parsing and addition trends
 
 **Convert the `date_added` column into datetime format, extract the year and month, and analyze Netflix additions by month, year, and content type.**
 
@@ -792,7 +789,9 @@ display(yearly_additions)
 
 ---
 
-## Q12. Summary Report and Key Observations
+## Part 5 — Bringing the findings together
+
+### 12. Catalogue summary
 
 **Generate a summary report to identify the country with the highest number of titles, year with the highest additions, most common rating, most common genre, and percentage distribution of Movies and TV Shows.**
 
@@ -925,7 +924,7 @@ for number, observation in enumerate(observations, start=1):
     print(f"{number}. {observation}")
 ```
 
-**Observed Summary Report:**
+**Summary values recorded in the reference run:**
 
 | Metric | Result |
 |---|---|
@@ -938,14 +937,14 @@ for number, observation in enumerate(observations, start=1):
 | Most common genre | International Movies |
 | Count of most common genre | 1927 |
 
-**Content Type Percentage:**
+**Content-type share recorded in the reference run:**
 
 | Content Type | Percentage |
 |---|---:|
 | Movie | 68.42% |
 | TV Show | 31.58% |
 
-**Key Observations:**
+**Interpretation of the recorded results:**
 
 1. Movies are the dominant content type, representing 68.42% of the dataset.
 2. The United States has the highest number of associated titles (2610).
@@ -956,10 +955,15 @@ for number, observation in enumerate(observations, start=1):
 
 ---
 
-## Result
+## Conclusion
 
-Exploratory Data Analysis was successfully performed on the Netflix titles dataset using Pandas and NumPy.
+This exercise demonstrates a complete exploratory workflow on a catalogue-style dataset. Starting with structural checks and missing-value treatment, it progresses through filtering, feature creation, text processing, aggregation, frequency analysis, pivoting, hierarchical indexing, DataFrame combination, and date-based grouping.
 
-The experiment covered dataset understanding, missing-value analysis, data indexing and selection, column creation, vectorized string operations, aggregation, frequency analysis, pivot tables, hierarchical indexing, DataFrame concatenation and merging, and date-based analysis.
+The final summary compares the share of Movies and TV Shows and highlights the leading country, rating, genre, and addition year in the dataset snapshot used for the run. These are descriptive findings, not causal explanations or current platform-wide figures.
 
-A final summary report was generated to identify the distribution of Movies and TV Shows, the country with the highest number of titles, the most common rating and genre, and the year with the highest number of Netflix additions.
+## Notes on interpretation
+
+- Several fields contain comma-separated values (for example, countries and genres). The frequency and pivot-table exercises split these fields into individual entries, so one title can contribute to more than one category.
+- Filling missing values with `Unknown` is kept separate from dropping incomplete rows. These are two different preparation choices and produce different analysis populations.
+- The `Movie Age` calculation uses the year in which the notebook is executed. Its value can therefore change over time.
+- The recorded output figures are retained as reference results. Re-running against a changed CSV or a different execution date may produce different values.
