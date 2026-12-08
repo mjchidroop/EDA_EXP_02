@@ -82,7 +82,22 @@ df.info()
 display(df.describe(include="all").T)
 ```
 
-**Output captured during the reference run:** 
+**Output captured during the reference run:**
+
+**Reference screenshots — dataset inspection:**
+
+![Q1 output 1 — dataset preview](https://github.com/user-attachments/assets/ff72db78-ce2b-44b8-8e50-f9a2353f8a66)
+
+![Q1 output 2 — dataset records](https://github.com/user-attachments/assets/8b52565e-2247-4168-9a27-5f823fcdb9e7)
+
+![Q1 output 3 — dataset structure](https://github.com/user-attachments/assets/bfd3b462-3dbc-4692-a49c-b08dba685aa5)
+
+![Q1 output 4 — data types](https://github.com/user-attachments/assets/0c0fd169-6ae0-40dd-b3a7-9abf4cec4f3f)
+
+![Q1 output 5 — summary](https://github.com/user-attachments/assets/b2d7feab-b3e3-4001-ae65-49f3204632fb)
+
+![Q1 output 6 — descriptive statistics](https://github.com/user-attachments/assets/b4e4a360-7b3a-421c-a149-9792b4aabdf4)
+
 
 
 
