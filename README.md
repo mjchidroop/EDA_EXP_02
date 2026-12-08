@@ -150,6 +150,13 @@ display(df_drop_director_country.head())
 - Missing values in `rating`: 10 (0.16%).
 - Shape after dropping rows with missing director or country: **(4094, 12)**.
 
+**Reference screenshots — missing-value analysis:**
+
+![Q2 output 1 — missing-value summary](https://github.com/user-attachments/assets/cf708c94-4707-40ff-b8f3-bf2f23380a86)
+
+![Q2 output 2 — cleaned data preview](https://github.com/user-attachments/assets/89c0bd68-b70a-4f90-937f-7a20602e30ca)
+
+
 ---
 
 ### 3. Selecting records and columns
@@ -237,6 +244,18 @@ display(
 
 **Observed Output:**
 
+
+---
+
+
+
+**Reference screenshots — indexing and filtering:**
+
+![Q3 output 1 — selected records](https://github.com/user-attachments/assets/1e87a95c-3116-4c17-a6e9-5f2e09f6b94f)
+
+![Q3 output 2 — filtered records](https://github.com/user-attachments/assets/6430d38f-732f-4dd2-bffd-8dca356788cd)
+
+![Q3 output 3 — selected columns](https://github.com/user-attachments/assets/646d47b2-ceb4-4d47-a15d-196eb8129e35)
 
 ---
 
